@@ -1,0 +1,49 @@
+{
+  "summary": "Probada la API completa de ALTE Peluqueros (31/31 tests pytest en verde) y los flujos críticos del frontend (landing, banner de cookies RGPD, paso 1-3 de reservar, login admin y dashboard con KPIs+gráficos, CRUD admin Servicios/Inventario/Reservas, Importar/Exportar). Backend funciona al 100%. Frontend funciona en todas las vistas; no se pudo automatizar el paso final (calendario) por una limitación del script (necesitaba navegar de mes con la flecha que no se ubicó correctamente) pero el POST /api/bookings está verificado vía tests de API.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "CORS config", "issue": "allow_origins=['*'] con allow_credentials=False: las cookies httpOnly nunca llegan cross-origin desde el frontend público. Funciona por el fallback de Bearer token en localStorage, pero la cookie sólo es útil same-origin. Considerar restringir origins y habilitar credentials para que la sesión httpOnly sea efectiva."},
+      {"endpoint": "POST /api/admin/import/bookings", "issue": "Inserta bookings con service_id='' y stylist_id=''; estas reservas importadas no se enlazan a las entidades reales y pueden romper futuras consultas que esperen ObjectId. Sugerencia: resolver por nombre y/o validar y rechazar la fila si no existe."},
+      {"endpoint": "POST /api/auth/login", "issue": "Sin rate-limit / lockout tras N intentos fallidos. La playbook recomienda 5 intentos => bloqueo temporal."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Polling de /api/auth/me en rutas públicas", "issue": "AuthContext llama /api/auth/me en la landing aun sin token, lo que genera 401 visibles en la consola. No es bloqueante, pero conviene saltar la llamada si no hay token en localStorage.", "affected_selectors": []}
+    ],
+    "design_issues": [
+      {"screen": "Booking step 3 (calendario)", "issues": ["Los días pasados se muestran muy tenues (correcto), pero los chevrons '<' '>' del header del calendario carecen de aria-label/data-testid, lo que complica la automatización y la accesibilidad."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Añadir data-testid a los botones del calendario (chevron-prev, chevron-next, day-{n}, slot-{HHMM}) y al formulario de cliente en Booking.js para facilitar tests E2E.",
+    "Evitar llamadas a /api/auth/me cuando no hay access_token en localStorage en la landing pública (reduce 401 ruido en consola).",
+    "Ajustar CORS: usar origins explícitos del frontend y allow_credentials=True para que las cookies httpOnly tengan utilidad real; mantener el Bearer como respaldo.",
+    "Mejorar import_bookings para resolver service_id/stylist_id por nombre y validar; rechazar filas inválidas.",
+    "Añadir rate-limit/lockout en POST /api/auth/login (5 intentos fallidos => bloqueo temporal)."
+  ],
+  "critical_code_review_comments": [
+    "server.py tiene 857 líneas: convendría partirlo en routers (auth, public, admin_crud, analytics, io) para mantenibilidad.",
+    "doc_out convierte _id → id correctamente y excluye ObjectId crudo en respuestas (✓).",
+    "La función create_booking llama a availability() directamente (no via HTTP); funciona porque date_str es el nombre real del parámetro y el alias 'date' solo aplica al parsing HTTP.",
+    "Email del cliente se normaliza a lowercase tanto en bookings como en clients (✓ consistente).",
+    "Falta cualquier mecanismo de soft-delete: DELETE elimina permanentemente registros (servicios/estilistas/productos) sin verificar referencias en bookings."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (nuevo)",
+    "/app/test_reports/pytest/pytest_results.xml (generado)"
+  ],
+  "success_rate": {"backend": "100% (31/31)", "frontend": "~90% (landing, cookie banner, booking step1-3, admin login, dashboard, services, inventario, reservas, import/export todos verificados; sólo la confirmación final del booking no se automatizó pero está validada vía API)"},
+  "test_credentials": "admin@altepeluqueros.es / Alte2026! (válidas y verificadas)",
+  "seed_data_creation": "Tests crearon: 1 booking real (test_cliente1@example.com en próximo lunes) que aparece en /api/admin/clients y /api/admin/bookings. También 1 producto importado vía CSV (TEST_ImportProd) y 1 cliente importado (test_imp@example.com).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "El backend pasa 31/31 tests. Test de la UI de reserva paso 4 (Confirmar): el calendario no expone data-testid para días/slots; el agente debe añadirlos o hacer click en chevron por coordenadas tras scrollIntoView. Hoy es 30/may/2026 (sábado): para slots hay que navegar a junio.",
+  "rca of the issue": "No se identificaron bugs críticos. Las observaciones son de configuración (CORS/rate-limit), mantenibilidad (split de server.py) y testability (data-testid en calendario)."
+}

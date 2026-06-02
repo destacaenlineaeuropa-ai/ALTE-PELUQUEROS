@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-950: #0a0a0a;
+  --ink-900: #121212;
+  --ink-800: #1a1a1a;
+  --ink-700: #262626;
+  --ink-600: #333333;
+  --bone: #f4f4f5;
+  --ash: #a1a1aa;
+  --gold: #c5a880;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  background-color: var(--ink-950);
+  color: var(--bone);
+  font-family: "Manrope", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+/* Subtle grain noise */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+/* Rounded corners across the app for a softer luxury feel.
+   Applied to common card/container classes so we don't have to touch every component. */
+.bg-ink-800 { border-radius: 14px; }
+
+/* Inputs and selects */
+input.input-dark, textarea.input-dark, select.input-dark { border-radius: 8px; }
+select.input-dark { padding: 14px 16px; }
+
+/* Modal containers (apply class explicitly) */
+.modal-card { border-radius: 16px; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+.label-overline {
+  font-family: "Manrope", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.7rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.heading-display {
+  font-family: "Playfair Display", serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #000;
+  padding: 14px 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-gold:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -10px rgba(197, 168, 128, 0.6);
+}
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--bone);
+  padding: 14px 32px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--ink-600);
+  border-radius: 10px;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.input-dark {
+  background: transparent;
+  border: 1px solid var(--ink-600);
+  border-radius: 8px;
+  color: var(--bone);
+  padding: 14px 16px;
+  width: 100%;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.input-dark:focus {
+  border-color: var(--gold);
+}
+.input-dark::placeholder {
+  color: #525252;
+}
+
+.divider-gold {
+  height: 1px;
+  width: 40px;
+  background: var(--gold);
+}
+
+.hairline {
+  border-color: var(--ink-600);
+}
+
+/* Subtle hover lift for cards */
+.lift {
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: revealIn 0.9s ease-out forwards;
+}
+.reveal-delay-1 { animation-delay: 0.12s; }
+.reveal-delay-2 { animation-delay: 0.24s; }
+.reveal-delay-3 { animation-delay: 0.36s; }
+.reveal-delay-4 { animation-delay: 0.48s; }
+
+@keyframes revealIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Calendar */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--bone);
+  transition: all 0.2s ease;
+}
+.calendar-day:hover:not(.disabled) {
+  border-color: var(--gold);
+}
+.calendar-day.selected {
+  background: var(--gold);
+  color: #000;
+}
+.calendar-day.disabled {
+  color: #404040;
+  cursor: not-allowed;
+}
+.calendar-day.today {
+  border-color: var(--ink-600);
+}
+
+.slot-btn {
+  padding: 10px 14px;
+  border: 1px solid var(--ink-600);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bone);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+}
+.slot-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.slot-btn.active {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+}
+
+/* Admin sidebar item */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: var(--ash);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.sidebar-item:hover {
+  color: var(--bone);
+  background: #121212;
+}
+.sidebar-item.active {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  background: #121212;
+}

@@ -1,0 +1,23 @@
+/* Component-specific styles */
+.hero-bg {
+  background-image: linear-gradient(to right, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.65) 45%, rgba(10, 10, 10, 0.35) 75%, rgba(10, 10, 10, 0.55) 100%),
+    url("https://customer-assets.emergentagent.com/job_alte-peluqueros/artifacts/kg0vv1ed_Portada%20ALTE%20Peluqueros.png");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .hero-bg {
+    background-image: linear-gradient(rgba(10, 10, 10, 0.55), rgba(10, 10, 10, 0.85)),
+      url("https://customer-assets.emergentagent.com/job_alte-peluqueros/artifacts/kg0vv1ed_Portada%20ALTE%20Peluqueros.png");
+    background-position: center;
+  }
+}
+
+.texture-bg {
+  background-image: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.95)),
+    url("https://static.prod-images.emergentagent.com/jobs/f83a5625-9218-4715-bd90-553cecda8abe/images/fe14c28cd01732f2a7d801478345c1ba2abd9a9c349088be7884d4859c7e9c99.png");
+  background-size: cover;
+  background-position: center;
+}

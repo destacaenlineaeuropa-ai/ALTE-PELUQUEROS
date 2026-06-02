@@ -1,0 +1,149 @@
+{
+  "project_info": {
+    "name": "ALTE PELUQUEROS",
+    "type": "hybrid_fullstack",
+    "domain": "High-end Beauty Salon",
+    "tone": "Sophisticated, exclusive, elegant, and modern",
+    "location": "C. Alegría de Oria, 51, San Blas-Canillejas, 28027 Madrid"
+  },
+  "theme": {
+    "archetype": "Archetype 5: Luxury",
+    "mode": "dark",
+    "colors": {
+      "background": "#0A0A0A",
+      "surface": "#1A1A1A",
+      "surface_hover": "#262626",
+      "border": "#333333",
+      "text_primary": "#F4F4F5",
+      "text_secondary": "#A1A1AA",
+      "accent_metallic": "#C5A880",
+      "accent_metallic_hover": "#DCC29E",
+      "destructive": "#7F1D1D",
+      "success": "#14532D"
+    },
+    "typography": {
+      "headings": {
+        "family": "Playfair Display, serif",
+        "weight": "font-light to font-normal",
+        "tracking": "tracking-tight",
+        "usage": "Hero titles, section headers, luxury accents"
+      },
+      "body": {
+        "family": "Manrope, sans-serif",
+        "weight": "font-light to font-medium",
+        "tracking": "tracking-normal",
+        "usage": "Paragraphs, dashboard UI, form inputs, navigation"
+      },
+      "labels": {
+        "family": "Manrope, sans-serif",
+        "style": "uppercase, tracking-[0.2em], text-xs",
+        "usage": "Overlines, metadata, small table headers"
+      }
+    },
+    "radii": {
+      "default": "rounded-none",
+      "buttons": "rounded-sm",
+      "cards": "rounded-sm"
+    }
+  },
+  "layout_and_spacing": {
+    "container_padding": "px-6 md:px-12 lg:px-24",
+    "section_spacing": "py-24 md:py-32",
+    "grid_systems": {
+      "client_marketing": {
+        "type": "Bento / Asymmetrical Grid",
+        "gap": "gap-8 md:gap-12",
+        "behavior": "Never perfectly filled, use negative space to create tension. Mix large imagery spans with concise text blocks."
+      },
+      "admin_dashboard": {
+        "type": "Control Room Grid",
+        "gap": "gap-4 md:gap-6",
+        "behavior": "Dense, functional, strict hierarchy. Use col-span-1 for summary metrics, col-span-2/3 for charts."
+      }
+    }
+  },
+  "components": {
+    "header_nav": {
+      "style": "Glassmorphism",
+      "classes": "fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/10",
+      "elements": "Brand Logo (Text), Navigation Links, Primary CTA (Book Now)"
+    },
+    "hero_section": {
+      "layout": "Full viewport height (min-h-screen). High impact visual.",
+      "background": "Use 'hero_salon_interior' image with max bg-black/50 overlay.",
+      "typography": "H1 text-5xl md:text-7xl font-light. Subtitle text-lg md:text-xl text-neutral-400."
+    },
+    "booking_system": {
+      "style": "Interactive Calendar Widget",
+      "container": "Neumorphic or flat dark surface with 1px border. bg-[#1A1A1A] border border-[#333333]",
+      "calendar_ui": "Use Shadcn Calendar. Override selected state to use bg-[#C5A880] text-black.",
+      "flow": "Step 1: Select Service -> Step 2: Select Stylist -> Step 3: Calendar Date & Time Slot -> Step 4: Confirmation."
+    },
+    "rgpd_cookie_banner": {
+      "position": "Fixed bottom-0 left-0 right-0 z-[100]",
+      "style": "Aesthetic integration. bg-black/90 backdrop-blur-xl border-t border-[#C5A880]/20 p-6",
+      "buttons": "Accept: bg-[#C5A880] text-black. Reject: border border-[#C5A880] text-[#C5A880]. Configure: text-xs underline text-neutral-400."
+    },
+    "admin_dashboard": {
+      "sidebar": "Fixed left, w-64, bg-[#0A0A0A] border-r border-[#333333]",
+      "cms_services": "Table view of services with Image, Title, Price, Actions (Edit/Delete).",
+      "inventory_crud": "Simple CRUD panel for salon products.",
+      "analytics": "Top cards for Visits and Conversions. Use Shadcn Charts (Recharts) for visual trends.",
+      "import_export_module": "Quick action buttons for CSV Export/Import across 4 areas: 1) Inventory, 2) Clients, 3) Bookings, 4) Traffic Reports. Use lucide-react icons (Download/Upload)."
+    },
+    "footer": {
+      "layout": "py-20 border-t border-white/10",
+      "content": "Google Maps embed (grayscale/dark mode map style if possible), Contact Info, Hours of Operation, Address."
+    }
+  },
+  "media_and_assets": {
+    "icons_library": "lucide-react",
+    "images": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/f83a5625-9218-4715-bd90-553cecda8abe/images/dd3f64a7978fb001f7c97a9501aafba261251eaa9c3897b554c701e1d8d74dbb.png",
+        "description": "Cinematic wide-angle interior of a luxury hair salon at night",
+        "category": "landing_hero"
+      },
+      "texture_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/f83a5625-9218-4715-bd90-553cecda8abe/images/fe14c28cd01732f2a7d801478345c1ba2abd9a9c349088be7884d4859c7e9c99.png",
+        "description": "Dark charcoal minimalist texture with subtle bronze highlights",
+        "category": "section_background"
+      },
+      "stylist_1": {
+        "url": "https://images.pexels.com/photos/35225397/pexels-photo-35225397.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Hairdresser styling client's hair in a sleek modern salon",
+        "category": "stylist_gallery"
+      },
+      "stylist_2": {
+        "url": "https://images.pexels.com/photos/14615063/pexels-photo-14615063.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Stylist blow-drying woman's hair",
+        "category": "stylist_gallery"
+      },
+      "product_inventory_1": {
+        "url": "https://images.unsplash.com/photo-1633793566063-52465a148cc7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxwcmVtaXVtJTIwaGFpciUyMGNhcmUlMjBwcm9kdWN0cyUyMGRhcmt8ZW58MHx8fHwxNzgwMTYxMjA3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Group of black and gold products on dark background",
+        "category": "inventory_products"
+      },
+      "product_inventory_2": {
+        "url": "https://images.unsplash.com/photo-1758788390320-16e1f280cf49?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwaGFpciUyMGNhcmUlMjBwcm9kdWN0cyUyMGRhcmt8ZW58MHx8fHwxNzgwMTYxMjA3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Various dark bottles of skincare/haircare",
+        "category": "inventory_products"
+      }
+    }
+  },
+  "interactions_and_motion": {
+    "hover_states": "Buttons use slight lift (-translate-y-0.5) and border color illumination. Dark backgrounds stay dark, text brightens.",
+    "page_scroll": "Implement lenis for smooth momentum scrolling to add premium weight to the experience.",
+    "transitions": "Use specific properties: transition-colors duration-300 ease-in-out or transition-transform duration-500."
+  },
+  "testing": {
+    "requirements": "All interactive and key informational elements MUST include a 'data-testid' attribute.",
+    "convention": "kebab-case, role-based. Example: data-testid='booking-submit-button', data-testid='admin-inventory-export-btn', data-testid='cookie-accept-btn'."
+  },
+  "instructions_to_main_agent": {
+    "files": "Use .js and .jsx files exclusively (NO TypeScript / .tsx files).",
+    "styling": "Use raw Tailwind classes for layout geometry. Use Shadcn components for forms, inputs, tables, and dialogs but heavily customize the look to fit the 'Luxury Dark' theme (override default gray borders to #333333 and radius to rounded-sm/none).",
+    "routing": "Ensure clear separation between public routes (Landing, Booking) and protected routes (/admin/dashboard, /admin/inventory).",
+    "accessibility": "Ensure text contrast on the dark background. Use text-shadow if placing text over the hero image. Do not use Inter for headings."
+  }
+}
